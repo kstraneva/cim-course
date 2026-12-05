@@ -111,7 +111,7 @@ export default function App() {
       </section>
 
       <footer>
-        Course line from my own GPS track of CIM 2025, rescaled to 42.195 km;
+        Course line from Strava GPS data of CIM 2025, rescaled to 42.195 km;
         elevation {course.elevationSource === 'gpx' ? 'from the same GPS recording' : 'from Mapzen/AWS terrain tiles'}. Hill notes are computed
         from that profile and will differ slightly from official figures. Not affiliated with the Sacramento Running Association or CIM.
       </footer>

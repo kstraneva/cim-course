@@ -1,4 +1,4 @@
-// Builds src/data/cim.json from raw/cim-2025.gpx (Kate's Strava GPX of CIM 2025; not committed).
+// Builds src/data/cim.json from raw/cim-2025.gpx (a Strava GPX of CIM 2025; not committed).
 // Resamples the track every ~25 m, rescales distance to the official 42.195 km, and samples
 // elevation from the same Terrarium tiles the 3D view uses so the route sits on the terrain.
 import { readFileSync, writeFileSync } from 'node:fs';
