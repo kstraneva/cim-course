@@ -3,7 +3,7 @@ import RouteMap, { BASEMAPS } from './RouteMap.jsx';
 import Profile from './Profile.jsx';
 import { RAMP_CSS } from './colors.js';
 import { GRADE_LIMIT_PCT } from './elevation.js';
-import { stats, total, minAlt, maxAlt, gradeAt, pointAt, fmtMi, fmtKm, fmtAlt, MILE, FOOT } from './course.js';
+import { course, stats, total, minAlt, maxAlt, gradeAt, pointAt, fmtMi, fmtKm, fmtAlt, MILE, FOOT } from './course.js';
 import { NOTES } from './notes.js';
 
 const NEAR_NOTE_M = 0.25 * MILE;
@@ -111,7 +111,8 @@ export default function App() {
       </section>
 
       <footer>
-        Course line from the 2025 CIM track published by <a href="https://www.goandrace.com">goandrace.com</a>, rescaled to 42.195 km; elevation from Mapzen/AWS terrain tiles. Hill notes are computed
+        Course line from my own GPS track of CIM 2025, rescaled to 42.195 km;
+        elevation {course.elevationSource === 'gpx' ? 'from the same GPS recording' : 'from Mapzen/AWS terrain tiles'}. Hill notes are computed
         from that profile and will differ slightly from official figures. Not affiliated with the Sacramento Running Association or CIM.
       </footer>
     </div>

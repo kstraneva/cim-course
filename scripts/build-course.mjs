@@ -1,4 +1,4 @@
-// Builds src/data/cim.json from raw/cim-2025.gpx (not committed).
+// Builds src/data/cim.json from raw/cim-2025.gpx (Kate's Strava GPX of CIM 2025; not committed).
 // Resamples the track every ~25 m, rescales distance to the official 42.195 km, and samples
 // elevation from the same Terrarium tiles the 3D view uses so the route sits on the terrain.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -54,8 +54,17 @@ async function demAt(lat, lon) {
   return sum;
 }
 
-const dem = [];
-for (const p of pts) dem.push(await demAt(p[0], p[1]));
+// Elevation comes from the terrain tiles so the route sits on the 3D surface. If the tiles can't be
+// reached, fall back to the GPX's own elevation (Strava's corrected elevation tracks the tiles to ~1.5 m).
+let dem = [];
+let elevationSource = 'terrain';
+try {
+  for (const p of pts) dem.push(await demAt(p[0], p[1]));
+} catch (e) {
+  console.warn(`terrain tiles unavailable (${e.cause?.code || e.message}); using GPX elevation`);
+  dem = pts.map((p) => p[2]);
+  elevationSource = 'gpx';
+}
 // ~150 m moving average takes bridge decks and cuttings out of the DEM.
 const W = 3;
 const smooth = dem.map((_, i) => {
@@ -70,6 +79,7 @@ const out = {
   latlng: pts.map((p) => [+p[0].toFixed(6), +p[1].toFixed(6)]),
   altitude: smooth.map((a) => +a.toFixed(1)),
   distance,
+  elevationSource,
 };
 writeFileSync('src/data/cim.json', JSON.stringify(out));
 
