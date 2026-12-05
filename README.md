@@ -1,5 +1,7 @@
 # CIM Course Overview
 
+View [here](https://kstraneva.github.io/cim-course/)
+
 The California International Marathon (Folsom to the State Capitol in Sacramento) as a rotatable 3D terrain map.
 
 - Every mile is a labelled white dot; every 5K is a large orange tag.
